@@ -1,0 +1,300 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2024.2.0 (20242.24.0807.0327)' source-platform='win' version='18.1'
+          xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption='PA county metrics' inline='true' name='federated.pa_atlas' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='county_metrics' name='textscan.pa_atlas'>
+            <connection class='textscan' directory='Data/tableau' filename='county_metrics.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.pa_atlas' name='county_metrics.csv' table='[county_metrics#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='area_fips' ordinal='0' />
+<column datatype='string' name='state' ordinal='1' />
+<column datatype='string' name='county' ordinal='2' />
+<column datatype='integer' name='employment_2024' ordinal='3' />
+<column datatype='integer' name='establishments_2024' ordinal='4' />
+<column datatype='integer' name='avg_annual_pay_2024' ordinal='5' />
+<column datatype='real' name='avg_weekly_pay_2024' ordinal='6' />
+<column datatype='real' name='job_growth_2019_2024' ordinal='7' />
+<column datatype='real' name='job_growth_2014_2024' ordinal='8' />
+<column datatype='real' name='pay_growth_nominal_2019_2024' ordinal='9' />
+<column datatype='real' name='pay_growth_real_2019_2024' ordinal='10' />
+<column datatype='real' name='pandemic_job_drop_2020' ordinal='11' />
+<column datatype='real' name='private_employment_2024' ordinal='12' />
+<column datatype='real' name='public_sector_share' ordinal='13' />
+<column datatype='real' name='unemp_rate_2024_avg' ordinal='14' />
+<column datatype='real' name='unemp_rate_latest' ordinal='15' />
+<column datatype='string' name='latest_period' ordinal='16' />
+<column datatype='real' name='healthcare_share' ordinal='17' />
+<column datatype='real' name='manufacturing_share' ordinal='18' />
+<column datatype='real' name='hospitality_share' ordinal='19' />
+<column datatype='real' name='energy_share' ordinal='20' />
+<column datatype='real' name='knowledge_share' ordinal='21' />
+<column datatype='real' name='industry_hhi' ordinal='22' />
+<column datatype='real' name='effective_num_industries' ordinal='23' />
+<column datatype='integer' name='top_specialization_naics' ordinal='24' />
+<column datatype='real' name='top_specialization_lq' ordinal='25' />
+<column datatype='string' name='top_specialization' ordinal='26' />
+<column datatype='real' name='est_wages_hr_natl_rates' ordinal='27' />
+<column datatype='real' name='est_total_benefits_hr_natl_rates' ordinal='28' />
+<column datatype='real' name='est_paid_leave_hr_natl_rates' ordinal='29' />
+<column datatype='real' name='est_supplemental_pay_hr_natl_rates' ordinal='30' />
+<column datatype='real' name='est_insurance_hr_natl_rates' ordinal='31' />
+<column datatype='real' name='est_retirement_hr_natl_rates' ordinal='32' />
+<column datatype='real' name='est_legally_required_hr_natl_rates' ordinal='33' />
+<column datatype='real' name='est_wages_hr' ordinal='34' />
+<column datatype='real' name='est_total_benefits_hr' ordinal='35' />
+<column datatype='real' name='est_paid_leave_hr' ordinal='36' />
+<column datatype='real' name='est_supplemental_pay_hr' ordinal='37' />
+<column datatype='real' name='est_insurance_hr' ordinal='38' />
+<column datatype='real' name='est_retirement_hr' ordinal='39' />
+<column datatype='real' name='est_legally_required_hr' ordinal='40' />
+<column datatype='real' name='est_total_comp_hr' ordinal='41' />
+<column datatype='real' name='est_benefit_share_of_comp' ordinal='42' />
+<column datatype='real' name='model_coverage_emp' ordinal='43' />
+<column datatype='real' name='model_coverage_share' ordinal='44' />
+<column datatype='real' name='idx_pay' ordinal='45' />
+<column datatype='real' name='idx_unemployment' ordinal='46' />
+<column datatype='real' name='idx_job_growth' ordinal='47' />
+<column datatype='real' name='idx_benefits' ordinal='48' />
+<column datatype='real' name='vitality_index' ordinal='49' />
+<column datatype='integer' name='vitality_rank' ordinal='50' />
+<column datatype='string' name='vitality_tier' ordinal='51' />
+<column datatype='real' name='lq_energy' ordinal='52' />
+<column datatype='real' name='lq_manufacturing' ordinal='53' />
+<column datatype='real' name='lq_logistics' ordinal='54' />
+<column datatype='real' name='lq_eds' ordinal='55' />
+<column datatype='real' name='lq_tourism' ordinal='56' />
+<column datatype='real' name='lq_knowledge' ordinal='57' />
+<column datatype='string' name='archetype' ordinal='58' />
+<column datatype='real' name='archetype_surplus_pp' ordinal='59' />
+<column datatype='string' name='data_quality' ordinal='60' />
+          </columns>
+        </relation>
+      </connection>
+      <column caption='Area fips' datatype='string' name='[area_fips]' role='dimension' type='nominal' />
+<column caption='State' datatype='string' name='[state]' role='dimension' type='nominal' semantic-role='[State].[Name]' />
+<column caption='County' datatype='string' name='[county]' role='dimension' type='nominal' semantic-role='[County].[Name]' />
+<column caption='Employment 2024' datatype='integer' name='[employment_2024]' role='measure' type='quantitative' />
+<column caption='Establishments 2024' datatype='integer' name='[establishments_2024]' role='measure' type='quantitative' />
+<column caption='Avg annual pay 2024' datatype='integer' name='[avg_annual_pay_2024]' role='measure' type='quantitative' />
+<column caption='Avg weekly pay 2024' datatype='real' name='[avg_weekly_pay_2024]' role='measure' type='quantitative' />
+<column caption='Job growth 2019 2024' datatype='real' name='[job_growth_2019_2024]' role='measure' type='quantitative' />
+<column caption='Job growth 2014 2024' datatype='real' name='[job_growth_2014_2024]' role='measure' type='quantitative' />
+<column caption='Pay growth nominal 2019 2024' datatype='real' name='[pay_growth_nominal_2019_2024]' role='measure' type='quantitative' />
+<column caption='Pay growth real 2019 2024' datatype='real' name='[pay_growth_real_2019_2024]' role='measure' type='quantitative' />
+<column caption='Pandemic job drop 2020' datatype='real' name='[pandemic_job_drop_2020]' role='measure' type='quantitative' />
+<column caption='Private employment 2024' datatype='real' name='[private_employment_2024]' role='measure' type='quantitative' />
+<column caption='Public sector share' datatype='real' name='[public_sector_share]' role='measure' type='quantitative' />
+<column caption='Unemp rate 2024 avg' datatype='real' name='[unemp_rate_2024_avg]' role='measure' type='quantitative' />
+<column caption='Unemp rate latest' datatype='real' name='[unemp_rate_latest]' role='measure' type='quantitative' />
+<column caption='Latest period' datatype='string' name='[latest_period]' role='dimension' type='nominal' />
+<column caption='Healthcare share' datatype='real' name='[healthcare_share]' role='measure' type='quantitative' />
+<column caption='Manufacturing share' datatype='real' name='[manufacturing_share]' role='measure' type='quantitative' />
+<column caption='Hospitality share' datatype='real' name='[hospitality_share]' role='measure' type='quantitative' />
+<column caption='Energy share' datatype='real' name='[energy_share]' role='measure' type='quantitative' />
+<column caption='Knowledge share' datatype='real' name='[knowledge_share]' role='measure' type='quantitative' />
+<column caption='Industry hhi' datatype='real' name='[industry_hhi]' role='measure' type='quantitative' />
+<column caption='Effective num industries' datatype='real' name='[effective_num_industries]' role='measure' type='quantitative' />
+<column caption='Top specialization naics' datatype='integer' name='[top_specialization_naics]' role='measure' type='quantitative' />
+<column caption='Top specialization lq' datatype='real' name='[top_specialization_lq]' role='measure' type='quantitative' />
+<column caption='Top specialization' datatype='string' name='[top_specialization]' role='dimension' type='nominal' />
+<column caption='Est wages hr natl rates' datatype='real' name='[est_wages_hr_natl_rates]' role='measure' type='quantitative' />
+<column caption='Est total benefits hr natl rates' datatype='real' name='[est_total_benefits_hr_natl_rates]' role='measure' type='quantitative' />
+<column caption='Est paid leave hr natl rates' datatype='real' name='[est_paid_leave_hr_natl_rates]' role='measure' type='quantitative' />
+<column caption='Est supplemental pay hr natl rates' datatype='real' name='[est_supplemental_pay_hr_natl_rates]' role='measure' type='quantitative' />
+<column caption='Est insurance hr natl rates' datatype='real' name='[est_insurance_hr_natl_rates]' role='measure' type='quantitative' />
+<column caption='Est retirement hr natl rates' datatype='real' name='[est_retirement_hr_natl_rates]' role='measure' type='quantitative' />
+<column caption='Est legally required hr natl rates' datatype='real' name='[est_legally_required_hr_natl_rates]' role='measure' type='quantitative' />
+<column caption='Est wages hr' datatype='real' name='[est_wages_hr]' role='measure' type='quantitative' />
+<column caption='Est total benefits hr' datatype='real' name='[est_total_benefits_hr]' role='measure' type='quantitative' />
+<column caption='Est paid leave hr' datatype='real' name='[est_paid_leave_hr]' role='measure' type='quantitative' />
+<column caption='Est supplemental pay hr' datatype='real' name='[est_supplemental_pay_hr]' role='measure' type='quantitative' />
+<column caption='Est insurance hr' datatype='real' name='[est_insurance_hr]' role='measure' type='quantitative' />
+<column caption='Est retirement hr' datatype='real' name='[est_retirement_hr]' role='measure' type='quantitative' />
+<column caption='Est legally required hr' datatype='real' name='[est_legally_required_hr]' role='measure' type='quantitative' />
+<column caption='Est total comp hr' datatype='real' name='[est_total_comp_hr]' role='measure' type='quantitative' />
+<column caption='Est benefit share of comp' datatype='real' name='[est_benefit_share_of_comp]' role='measure' type='quantitative' />
+<column caption='Model coverage emp' datatype='real' name='[model_coverage_emp]' role='measure' type='quantitative' />
+<column caption='Model coverage share' datatype='real' name='[model_coverage_share]' role='measure' type='quantitative' />
+<column caption='Idx pay' datatype='real' name='[idx_pay]' role='measure' type='quantitative' />
+<column caption='Idx unemployment' datatype='real' name='[idx_unemployment]' role='measure' type='quantitative' />
+<column caption='Idx job growth' datatype='real' name='[idx_job_growth]' role='measure' type='quantitative' />
+<column caption='Idx benefits' datatype='real' name='[idx_benefits]' role='measure' type='quantitative' />
+<column caption='Vitality index' datatype='real' name='[vitality_index]' role='measure' type='quantitative' />
+<column caption='Vitality rank' datatype='integer' name='[vitality_rank]' role='measure' type='quantitative' />
+<column caption='Vitality tier' datatype='string' name='[vitality_tier]' role='dimension' type='nominal' />
+<column caption='Lq energy' datatype='real' name='[lq_energy]' role='measure' type='quantitative' />
+<column caption='Lq manufacturing' datatype='real' name='[lq_manufacturing]' role='measure' type='quantitative' />
+<column caption='Lq logistics' datatype='real' name='[lq_logistics]' role='measure' type='quantitative' />
+<column caption='Lq eds' datatype='real' name='[lq_eds]' role='measure' type='quantitative' />
+<column caption='Lq tourism' datatype='real' name='[lq_tourism]' role='measure' type='quantitative' />
+<column caption='Lq knowledge' datatype='real' name='[lq_knowledge]' role='measure' type='quantitative' />
+<column caption='Archetype' datatype='string' name='[archetype]' role='dimension' type='nominal' />
+<column caption='Archetype surplus pp' datatype='real' name='[archetype_surplus_pp]' role='measure' type='quantitative' />
+<column caption='Data quality' datatype='string' name='[data_quality]' role='dimension' type='nominal' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    
+    <worksheet name='Vitality map'>
+      <table>
+        <view>
+          <datasources><datasource caption='PA county metrics' name='federated.pa_atlas' /></datasources>
+          <datasource-dependencies datasource='federated.pa_atlas'>
+            <column caption='County' datatype='string' name='[county]' role='dimension' type='nominal' semantic-role='[County].[Name]' />
+<column caption='State' datatype='string' name='[state]' role='dimension' type='nominal' semantic-role='[State].[Name]' />
+<column caption='Vitality index' datatype='real' name='[vitality_index]' role='measure' type='quantitative' />
+<column caption='Vitality rank' datatype='integer' name='[vitality_rank]' role='measure' type='quantitative' />
+<column caption='Archetype' datatype='string' name='[archetype]' role='dimension' type='nominal' />
+<column caption='Avg annual pay 2024' datatype='integer' name='[avg_annual_pay_2024]' role='measure' type='quantitative' />
+<column caption='Est total benefits hr' datatype='real' name='[est_total_benefits_hr]' role='measure' type='quantitative' />
+<column caption='Unemp rate 2024 avg' datatype='real' name='[unemp_rate_2024_avg]' role='measure' type='quantitative' />
+<column caption='Job growth 2019 2024' datatype='real' name='[job_growth_2019_2024]' role='measure' type='quantitative' />
+            <column caption='Latitude (generated)' datatype='real' name='[Latitude (generated)]' role='measure' type='quantitative' />
+<column caption='Longitude (generated)' datatype='real' name='[Longitude (generated)]' role='measure' type='quantitative' />
+            <column-instance column='[county]' derivation='None' name='[none:county:nk]' pivot='key' type='nominal' />
+<column-instance column='[state]' derivation='None' name='[none:state:nk]' pivot='key' type='nominal' />
+<column-instance column='[vitality_index]' derivation='Sum' name='[sum:vitality_index:qk]' pivot='key' type='quantitative' />
+<column-instance column='[vitality_rank]' derivation='Sum' name='[sum:vitality_rank:qk]' pivot='key' type='quantitative' />
+<column-instance column='[archetype]' derivation='None' name='[none:archetype:nk]' pivot='key' type='nominal' />
+<column-instance column='[avg_annual_pay_2024]' derivation='Sum' name='[sum:avg_annual_pay_2024:qk]' pivot='key' type='quantitative' />
+<column-instance column='[est_total_benefits_hr]' derivation='Sum' name='[sum:est_total_benefits_hr:qk]' pivot='key' type='quantitative' />
+<column-instance column='[unemp_rate_2024_avg]' derivation='Sum' name='[sum:unemp_rate_2024_avg:qk]' pivot='key' type='quantitative' />
+<column-instance column='[job_growth_2019_2024]' derivation='Sum' name='[sum:job_growth_2019_2024:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Multipolygon' />
+            <encodings>
+              <color column='[federated.pa_atlas].[sum:vitality_index:qk]' />
+<lod column='[federated.pa_atlas].[none:county:nk]' />
+<lod column='[federated.pa_atlas].[none:state:nk]' />
+<tooltip column='[federated.pa_atlas].[sum:vitality_rank:qk]' />
+<tooltip column='[federated.pa_atlas].[none:archetype:nk]' />
+<tooltip column='[federated.pa_atlas].[sum:avg_annual_pay_2024:qk]' />
+<tooltip column='[federated.pa_atlas].[sum:est_total_benefits_hr:qk]' />
+<tooltip column='[federated.pa_atlas].[sum:unemp_rate_2024_avg:qk]' />
+<tooltip column='[federated.pa_atlas].[sum:job_growth_2019_2024:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.pa_atlas].[Latitude (generated)]</rows>
+        <cols>[federated.pa_atlas].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid='{29400354-0000-4000-8000-000000000000}' />
+    </worksheet>
+    
+    <worksheet name='County ranking'>
+      <table>
+        <view>
+          <datasources><datasource caption='PA county metrics' name='federated.pa_atlas' /></datasources>
+          <datasource-dependencies datasource='federated.pa_atlas'>
+            <column caption='County' datatype='string' name='[county]' role='dimension' type='nominal' semantic-role='[County].[Name]' />
+<column caption='Vitality index' datatype='real' name='[vitality_index]' role='measure' type='quantitative' />
+<column caption='Archetype' datatype='string' name='[archetype]' role='dimension' type='nominal' />
+            
+            <column-instance column='[county]' derivation='None' name='[none:county:nk]' pivot='key' type='nominal' />
+<column-instance column='[vitality_index]' derivation='Sum' name='[sum:vitality_index:qk]' pivot='key' type='quantitative' />
+<column-instance column='[archetype]' derivation='None' name='[none:archetype:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <computed-sort column='[federated.pa_atlas].[none:county:nk]' direction='DESC' using='[federated.pa_atlas].[sum:vitality_index:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.pa_atlas].[none:archetype:nk]' />
+<text column='[federated.pa_atlas].[sum:vitality_index:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.pa_atlas].[none:county:nk]</rows>
+        <cols>[federated.pa_atlas].[sum:vitality_index:qk]</cols>
+      </table>
+      <simple-id uuid='{32285902-0000-4000-8000-000000000000}' />
+    </worksheet>
+    
+    <worksheet name='Pay vs benefits'>
+      <table>
+        <view>
+          <datasources><datasource caption='PA county metrics' name='federated.pa_atlas' /></datasources>
+          <datasource-dependencies datasource='federated.pa_atlas'>
+            <column caption='County' datatype='string' name='[county]' role='dimension' type='nominal' semantic-role='[County].[Name]' />
+<column caption='Avg annual pay 2024' datatype='integer' name='[avg_annual_pay_2024]' role='measure' type='quantitative' />
+<column caption='Est total benefits hr' datatype='real' name='[est_total_benefits_hr]' role='measure' type='quantitative' />
+<column caption='Archetype' datatype='string' name='[archetype]' role='dimension' type='nominal' />
+<column caption='Employment 2024' datatype='integer' name='[employment_2024]' role='measure' type='quantitative' />
+            
+            <column-instance column='[county]' derivation='None' name='[none:county:nk]' pivot='key' type='nominal' />
+<column-instance column='[avg_annual_pay_2024]' derivation='Sum' name='[sum:avg_annual_pay_2024:qk]' pivot='key' type='quantitative' />
+<column-instance column='[est_total_benefits_hr]' derivation='Sum' name='[sum:est_total_benefits_hr:qk]' pivot='key' type='quantitative' />
+<column-instance column='[archetype]' derivation='None' name='[none:archetype:nk]' pivot='key' type='nominal' />
+<column-instance column='[employment_2024]' derivation='Sum' name='[sum:employment_2024:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[federated.pa_atlas].[none:archetype:nk]' />
+<size column='[federated.pa_atlas].[sum:employment_2024:qk]' />
+<lod column='[federated.pa_atlas].[none:county:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.pa_atlas].[sum:est_total_benefits_hr:qk]</rows>
+        <cols>[federated.pa_atlas].[sum:avg_annual_pay_2024:qk]</cols>
+      </table>
+      <simple-id uuid='{54987331-0000-4000-8000-000000000000}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='PA Atlas'>
+      <style />
+      <size maxheight='900' maxwidth='1300' minheight='900' minwidth='1300' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='7000' id='2' type-v2='text' w='100000' x='0' y='0'>
+            <formatted-text><run fontsize='18' bold='true'>Pennsylvania Jobs, Pay &amp; Benefits Atlas · 67 counties · BLS QCEW, LAUS, ECEC</run></formatted-text>
+          </zone>
+          <zone h='55000' id='3' name='Vitality map' w='62000' x='0' y='7000' />
+          <zone h='93000' id='4' name='County ranking' w='38000' x='62000' y='7000' />
+          <zone h='38000' id='5' name='Pay vs benefits' w='62000' x='0' y='62000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <actions>
+    <action caption='Highlight county' name='[Action1_highlight]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='PA Atlas' type='sheet' worksheet='Vitality map' />
+      <command command='tsc:brush'>
+        <param name='field-captions' value='County' />
+        <param name='target' value='PA Atlas' />
+      </command>
+    </action>
+  </actions>
+  <windows>
+    <window class='dashboard' maximized='true' name='PA Atlas' />
+    <window class='worksheet' name='Vitality map' />
+    <window class='worksheet' name='County ranking' />
+    <window class='worksheet' name='Pay vs benefits' />
+  </windows>
+</workbook>

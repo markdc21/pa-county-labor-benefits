@@ -2,7 +2,7 @@
 
 Where in Pennsylvania do jobs pay well, come with strong benefits, and keep growing? This project combines four Bureau of Labor Statistics datasets to score all 67 Pennsylvania counties, map the results, and explain the differences.
 
-**Status:** Complete · ![Pipeline](https://github.com/markdc21/pa-county-labor-benefits/actions/workflows/ci.yml/badge.svg) · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau:** [build guide and data](tableau/)
+**Status:** Complete · ![Pipeline](https://github.com/markdc21/pa-county-labor-benefits/actions/workflows/ci.yml/badge.svg) · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau:** [workbook and data](tableau/)
 
 ![Economic Vitality Index map](output/1_vitality_map.png)
 
@@ -105,7 +105,7 @@ This project started with my internship at Segal, where I researched faculty ben
 The metrics are built to answer the questions benefits consultants, site-selection teams and regional economists look at in their own dashboards: total compensation cost, labor market tightness, growth trend, industry specialization, and a single comparable score benchmarked to the state.
 
 - **Web version** (no login): [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/). It has a county map with ten switchable metrics (including the shift-share and pay-premium results), hover details for every county, and a sortable scorecard.
-- **Tableau version:** the [tableau/](tableau/) folder has three Tableau-ready CSVs and a step-by-step guide to the four-view dashboard (map, scorecard, trend and industry drill-down).
+- **Tableau version:** [tableau/PA_Atlas.twbx](tableau/PA_Atlas.twbx) is a packaged workbook (map, ranking and pay-vs-benefits on one dashboard) that opens in the free Tableau Public app. The folder also has three Tableau-ready CSVs and a step-by-step guide to the four-view dashboard (map, scorecard, trend and industry drill-down).
 
 ## Method
 
@@ -141,10 +141,11 @@ src/analysis.py    charts and headline numbers
 src/advanced.py    shift-share, pay regression, index sensitivity (Monte Carlo)
 src/sql_layer.py   DuckDB database + analyst queries in sql/
 src/dashboard.py   builds the interactive web dashboard (docs/index.html)
+src/make_tableau_workbook.py  generates the packaged Tableau workbook (tableau/PA_Atlas.twbx)
 sql/               SQL queries (CTEs, window functions)
 tests/             pytest data-quality and method tests
 .github/workflows/ CI: rebuild everything and run the tests on every push
-tableau/           Tableau-ready data and dashboard build guide
+tableau/           packaged Tableau workbook, Tableau-ready data and build guide
 output/            charts and findings.json
 ```
 
