@@ -1,0 +1,25 @@
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - name: Rebuild everything from the raw data
+        run: |
+          python src/build_dataset.py
+          python src/analysis.py
+          python src/advanced.py
+          python src/sql_layer.py
+          python src/dashboard.py
+      - name: Data-quality and method tests
+        run: pytest -q

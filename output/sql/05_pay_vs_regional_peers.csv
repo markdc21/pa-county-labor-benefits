@@ -1,0 +1,68 @@
+county,archetype,avg_annual_pay_2024,archetype_avg_pay,pct_vs_peers,statewide_pay_quartile
+Centre,Tourism & hospitality,62822,49942.0,25.8,1
+Washington,Energy & natural resources,72319,58172.0,24.3,1
+Montour,Eds & meds,84031,69703.0,20.6,1
+Dauphin,Logistics & distribution,68012,56614.0,20.1,1
+Philadelphia,Eds & meds,83187,69703.0,19.3,1
+Berks,Manufacturing,63608,53864.0,18.1,1
+Greene,Energy & natural resources,67466,58172.0,16.0,1
+York,Manufacturing,62427,53864.0,15.9,1
+Cumberland,Logistics & distribution,65149,56614.0,15.1,1
+Wyoming,Manufacturing,61337,53864.0,13.9,1
+Bradford,Manufacturing,60112,53864.0,11.6,2
+Lancaster,Manufacturing,59966,53864.0,11.3,2
+Butler,Diversified,65579,59181.0,10.8,1
+Bucks,Diversified,64953,59181.0,9.8,1
+Beaver,Manufacturing,58825,53864.0,9.2,2
+Union,Manufacturing,58821,53864.0,9.2,2
+Fulton,Manufacturing,57966,53864.0,7.6,2
+Monroe,Tourism & hospitality,53536,49942.0,7.2,3
+Northampton,Logistics & distribution,60298,56614.0,6.5,2
+Wayne,Tourism & hospitality,52861,49942.0,5.8,3
+Delaware,Eds & meds,73172,69703.0,5.0,1
+Westmoreland,Manufacturing,56519,53864.0,4.9,2
+Montgomery,Knowledge & finance,88412,84865.0,4.2,1
+Chester,Knowledge & finance,87886,84865.0,3.6,1
+Lycoming,Manufacturing,55535,53864.0,3.1,2
+Lebanon,Manufacturing,55454,53864.0,3.0,2
+Fayette,Tourism & hospitality,51069,49942.0,2.3,3
+Adams,Manufacturing,54542,53864.0,1.3,2
+Lehigh,Eds & meds,70311,69703.0,0.9,1
+Schuylkill,Manufacturing,54134,53864.0,0.5,2
+Mercer,Manufacturing,54120,53864.0,0.5,2
+Erie,Manufacturing,53524,53864.0,-0.6,3
+Luzerne,Logistics & distribution,55901,56614.0,-1.3,2
+Northumberland,Manufacturing,53035,53864.0,-1.5,3
+Franklin,Logistics & distribution,55554,56614.0,-1.9,2
+Cameron,Manufacturing,52577,53864.0,-2.4,3
+Elk,Manufacturing,52545,53864.0,-2.4,3
+Clinton,Manufacturing,52458,53864.0,-2.6,3
+Huntingdon,Tourism & hospitality,48579,49942.0,-2.7,4
+Mifflin,Manufacturing,52273,53864.0,-3.0,3
+Warren,Manufacturing,51997,53864.0,-3.5,3
+Indiana,Energy & natural resources,55756,58172.0,-4.2,2
+Lackawanna,Logistics & distribution,53720,56614.0,-5.1,2
+Potter,Manufacturing,51050,53864.0,-5.2,3
+Tioga,Manufacturing,50900,53864.0,-5.5,3
+Columbia,Manufacturing,50569,53864.0,-6.1,4
+Crawford,Manufacturing,50526,53864.0,-6.2,4
+McKean,Manufacturing,50225,53864.0,-6.8,4
+Bedford,Manufacturing,49760,53864.0,-7.6,4
+Allegheny,Knowledge & finance,78297,84865.0,-7.7,1
+Venango,Manufacturing,49299,53864.0,-8.5,4
+Jefferson,Manufacturing,49283,53864.0,-8.5,4
+Clearfield,Logistics & distribution,51575,56614.0,-8.9,3
+Blair,Diversified,53266,59181.0,-10.0,3
+Carbon,Tourism & hospitality,44741,49942.0,-10.4,4
+Pike,Tourism & hospitality,44674,49942.0,-10.5,4
+Lawrence,Diversified,52927,59181.0,-10.6,3
+Armstrong,Energy & natural resources,51796,58172.0,-11.0,3
+Juniata,Manufacturing,47182,53864.0,-12.4,4
+Somerset,Energy & natural resources,50925,58172.0,-12.5,3
+Clarion,Manufacturing,47067,53864.0,-12.6,4
+Susquehanna,Energy & natural resources,50769,58172.0,-12.7,4
+Snyder,Manufacturing,46001,53864.0,-14.6,4
+Forest,Eds & meds,57723,69703.0,-17.2,2
+Sullivan,Tourism & hospitality,41252,49942.0,-17.4,4
+Perry,Logistics & distribution,42701,56614.0,-24.6,4
+Cambria,Eds & meds,49791,69703.0,-28.6,4

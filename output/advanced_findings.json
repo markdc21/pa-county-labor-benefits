@@ -1,0 +1,160 @@
+{
+  "shift_share_state_growth": -0.007224315711115925,
+  "shift_share_top_competitive": [
+    [
+      "Pike",
+      11.3
+    ],
+    [
+      "Bedford",
+      7.9
+    ],
+    [
+      "Mifflin",
+      5.7
+    ],
+    [
+      "Huntingdon",
+      5.6
+    ],
+    [
+      "Carbon",
+      4.9
+    ]
+  ],
+  "shift_share_bottom_competitive": [
+    [
+      "Cameron",
+      -20.3
+    ],
+    [
+      "Beaver",
+      -15.5
+    ],
+    [
+      "Potter",
+      -14.8
+    ],
+    [
+      "Sullivan",
+      -13.2
+    ],
+    [
+      "Forest",
+      -11.5
+    ]
+  ],
+  "share_counties_comp_explains_more": 0.8208955223880597,
+  "regression_r2": 0.6921491587751519,
+  "regression_adj_r2": 0.6585654306415321,
+  "regression_n": 62,
+  "coefs_per_pp": {
+    "Knowledge & finance": [
+      1027,
+      0.0058
+    ],
+    "Health care": [
+      473,
+      0.2812
+    ],
+    "Manufacturing": [
+      385,
+      0.0011
+    ],
+    "Tourism & hospitality": [
+      -58,
+      0.7781
+    ],
+    "Energy & utilities": [
+      976,
+      0.1756
+    ]
+  },
+  "top_pay_premium": [
+    [
+      "Wyoming",
+      39.6
+    ],
+    [
+      "Montour",
+      29.6
+    ],
+    [
+      "Clinton",
+      20.9
+    ],
+    [
+      "Bedford",
+      18.9
+    ],
+    [
+      "Pike",
+      13.5
+    ]
+  ],
+  "bottom_pay_premium": [
+    [
+      "Erie",
+      -16.4
+    ],
+    [
+      "Cambria",
+      -15.6
+    ],
+    [
+      "Carbon",
+      -14.3
+    ],
+    [
+      "Crawford",
+      -13.4
+    ],
+    [
+      "Jefferson",
+      -11.6
+    ]
+  ],
+  "sensitivity_top5": [
+    [
+      "Chester",
+      1.0,
+      1.0,
+      2.0,
+      1.0
+    ],
+    [
+      "Montour",
+      2.0,
+      1.0,
+      4.0,
+      1.0
+    ],
+    [
+      "Montgomery",
+      3.0,
+      2.0,
+      5.0,
+      1.0
+    ],
+    [
+      "Allegheny",
+      6.0,
+      4.0,
+      17.0,
+      0.76
+    ],
+    [
+      "Cumberland",
+      6.0,
+      4.0,
+      10.0,
+      0.98
+    ]
+  ],
+  "always_top10": [
+    "Chester",
+    "Montour",
+    "Montgomery",
+    "Cumberland"
+  ]
+}

@@ -1,0 +1,30 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                  pay_k   R-squared:                       0.692
+Model:                            OLS   Adj. R-squared:                  0.659
+Method:                 Least Squares   F-statistic:                     14.02
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):           1.32e-09
+Time:                        03:44:41   Log-Likelihood:                -196.45
+No. Observations:                  62   AIC:                             406.9
+Df Residuals:                      55   BIC:                             421.8
+Df Model:                           6                                         
+Covariance Type:                  HC3                                         
+====================================================================================
+                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------
+Intercept          -17.8753     14.425     -1.239      0.215     -46.149      10.398
+knowledge_pp         1.0271      0.372      2.757      0.006       0.297       1.757
+healthcare_pp        0.4729      0.439      1.078      0.281      -0.387       1.333
+manufacturing_pp     0.3847      0.118      3.266      0.001       0.154       0.616
+hospitality_pp      -0.0578      0.205     -0.282      0.778      -0.459       0.344
+energy_pp            0.9765      0.721      1.354      0.176      -0.437       2.390
+log_emp              4.6128      1.225      3.765      0.000       2.211       7.014
+==============================================================================
+Omnibus:                       13.881   Durbin-Watson:                   1.714
+Prob(Omnibus):                  0.001   Jarque-Bera (JB):               15.554
+Skew:                           1.003   Prob(JB):                     0.000419
+Kurtosis:                       4.414   Cond. No.                         521.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

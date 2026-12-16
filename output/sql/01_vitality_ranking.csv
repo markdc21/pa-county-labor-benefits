@@ -1,0 +1,68 @@
+vitality_rank,county,archetype,vitality_index,pay_pillar,unemployment_pillar,job_growth_pillar,benefits_pillar,rank_in_archetype,weakest_pillar
+1,Chester,Knowledge & finance,115.5,122.5,131.0,97.8,110.8,1,Job growth
+2,Montour,Eds & meds,112.2,117.2,129.2,105.3,97.3,1,Benefits
+3,Montgomery,Knowledge & finance,111.9,123.3,119.1,98.5,106.9,2,Job growth
+4,Cumberland,Logistics & distribution,103.3,90.8,120.9,99.3,102.1,1,Pay
+5,Allegheny,Knowledge & finance,103.1,109.2,104.9,93.9,104.6,3,Job growth
+6,Lancaster,Manufacturing,102.1,83.6,125.3,101.2,98.4,1,Pay
+7,Centre,Tourism & hospitality,100.9,87.6,125.3,99.0,91.8,1,Pay
+8,Butler,Diversified,100.1,91.4,112.0,99.4,97.7,1,Pay
+9,Philadelphia,Eds & meds,100.1,116.0,80.5,100.5,103.5,2,Unemployment
+10,Bucks,Diversified,99.6,90.6,110.4,100.6,96.8,2,Pay
+11,Delaware,Eds & meds,99.4,102.0,103.2,94.8,97.7,3,Job growth
+12,Washington,Energy & natural resources,99.4,100.8,101.3,97.4,98.0,1,Job growth
+13,Dauphin,Logistics & distribution,98.8,94.8,101.5,100.4,98.5,2,Pay
+14,York,Manufacturing,97.8,87.0,106.4,99.6,98.3,2,Pay
+15,Lehigh,Eds & meds,97.7,98.0,93.3,100.9,98.6,4,Unemployment
+16,Franklin,Logistics & distribution,97.6,77.5,117.6,98.8,96.5,3,Pay
+17,Fulton,Manufacturing,97.4,80.8,112.0,89.5,107.1,3,Pay
+18,Lebanon,Manufacturing,97.2,77.3,116.1,102.3,92.9,4,Pay
+19,Mifflin,Manufacturing,95.5,72.9,110.1,103.7,95.4,5,Pay
+20,Berks,Manufacturing,95.4,88.7,97.9,97.1,98.1,6,Pay
+21,Bradford,Manufacturing,94.6,83.8,97.9,95.8,100.8,7,Pay
+22,Adams,Manufacturing,94.4,76.0,117.2,93.0,91.4,8,Pay
+23,Northampton,Logistics & distribution,94.2,84.1,96.1,100.4,96.3,4,Pay
+24,Perry,Logistics & distribution,92.7,59.5,109.8,100.3,101.0,5,Pay
+25,Wyoming,Manufacturing,92.6,85.5,91.3,96.8,96.8,9,Pay
+26,Union,Manufacturing,92.5,82.0,106.7,98.1,83.2,10,Pay
+27,Blair,Diversified,92.1,74.3,102.6,97.7,93.9,3,Pay
+28,Westmoreland,Manufacturing,91.5,78.8,99.2,95.0,93.1,11,Pay
+29,Northumberland,Manufacturing,91.3,73.9,90.2,95.9,105.1,12,Pay
+30,Bedford,Manufacturing,90.6,69.4,96.4,105.4,91.4,13,Pay
+31,Schuylkill,Manufacturing,90.6,75.5,88.3,99.1,99.6,14,Pay
+32,Lackawanna,Logistics & distribution,90.6,74.9,91.3,99.4,96.8,6,Pay
+33,Greene,Energy & natural resources,90.5,94.1,81.7,89.4,96.7,2,Unemployment
+34,Erie,Manufacturing,90.4,74.6,94.5,96.6,95.8,15,Pay
+35,Elk,Manufacturing,90.2,73.3,97.9,89.9,99.9,16,Pay
+36,Lycoming,Manufacturing,90.0,77.4,91.7,95.7,95.3,17,Pay
+37,Crawford,Manufacturing,89.8,70.4,96.6,95.0,97.2,18,Pay
+38,Susquehanna,Energy & natural resources,89.5,70.8,96.4,95.6,95.3,3,Pay
+39,Luzerne,Logistics & distribution,89.1,77.9,81.7,98.1,98.5,7,Pay
+40,Mercer,Manufacturing,88.7,75.5,91.1,93.1,95.1,19,Pay
+41,Beaver,Manufacturing,88.6,82.0,93.1,84.8,94.7,20,Pay
+42,Clearfield,Logistics & distribution,88.2,71.9,92.0,95.5,93.5,8,Pay
+43,Juniata,Manufacturing,88.0,65.8,95.7,93.5,97.1,21,Pay
+44,Tioga,Manufacturing,87.9,71.0,89.1,96.0,95.6,22,Pay
+45,Warren,Manufacturing,87.9,72.5,93.1,88.6,97.5,23,Pay
+46,Indiana,Energy & natural resources,87.9,77.7,83.8,91.4,98.5,4,Pay
+47,Potter,Manufacturing,87.8,71.2,76.0,87.1,117.0,24,Pay
+48,Columbia,Manufacturing,87.7,70.5,86.7,96.3,97.4,25,Pay
+49,Somerset,Energy & natural resources,87.5,71.0,89.8,94.6,94.8,5,Pay
+50,Wayne,Tourism & hospitality,87.4,73.7,87.3,100.7,87.7,2,Pay
+51,McKean,Manufacturing,87.0,70.0,88.9,93.8,95.3,26,Pay
+52,Snyder,Manufacturing,87.0,64.1,104.6,96.9,82.3,27,Pay
+53,Armstrong,Energy & natural resources,86.9,72.2,85.0,94.1,96.4,6,Pay
+54,Lawrence,Diversified,86.7,73.8,84.8,92.1,96.2,4,Pay
+55,Jefferson,Manufacturing,86.4,68.7,91.1,89.4,96.4,28,Pay
+56,Clarion,Manufacturing,86.1,65.6,91.5,93.9,93.3,29,Pay
+57,Venango,Manufacturing,86.0,68.7,89.8,89.8,95.7,30,Pay
+58,Cambria,Eds & meds,85.9,69.4,85.9,92.6,95.7,5,Pay
+59,Carbon,Tourism & hospitality,85.5,62.4,90.9,101.5,87.4,3,Pay
+60,Clinton,Manufacturing,85.4,73.1,86.3,93.6,88.4,31,Pay
+61,Monroe,Tourism & hospitality,83.8,74.6,85.7,97.7,77.2,4,Pay
+62,Cameron,Manufacturing,83.3,73.3,67.5,86.0,106.3,32,Unemployment
+63,Huntingdon,Tourism & hospitality,83.1,67.7,81.0,98.2,85.4,5,Pay
+64,Fayette,Tourism & hospitality,82.7,71.2,76.9,94.1,88.5,6,Pay
+65,Pike,Tourism & hospitality,80.9,62.3,84.4,106.2,70.5,7,Pay
+66,Forest,Eds & meds,80.6,80.5,66.4,93.3,82.0,6,Unemployment
+67,Sullivan,Tourism & hospitality,79.7,57.5,94.0,101.0,66.2,8,Pay

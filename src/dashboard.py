@@ -12,6 +12,10 @@ from plotly.subplots import make_subplots
 
 ROOT = Path(__file__).resolve().parents[1]
 m = pd.read_csv(ROOT / "data/processed/county_metrics.csv", dtype={"area_fips": str})
+m = m.merge(pd.read_csv(ROOT / "data/processed/county_shift_share.csv", dtype={"area_fips": str})
+            [["area_fips", "competitive_effect_pct"]], on="area_fips", how="left")
+m = m.merge(pd.read_csv(ROOT / "data/processed/county_pay_premium.csv", dtype={"area_fips": str})
+            [["area_fips", "pay_premium_pct"]], on="area_fips", how="left")
 f = json.loads((ROOT / "output/findings.json").read_text())
 geo = json.loads((ROOT / "data/raw/pa_counties.geojson").read_text())
 
@@ -24,6 +28,8 @@ METRICS = [
     ("unemp_rate_2024_avg", "Unemployment rate, 2024 avg (%)", "{:.1f}%", "Reds"),
     ("healthcare_share", "Health care share of private jobs", "{:.1%}", "Blues"),
     ("manufacturing_share", "Manufacturing share of private jobs", "{:.1%}", "Blues"),
+    ("competitive_effect_pct", "Shift-share competitive effect, % of 2019 jobs", "{:+.1f}%", "RdBu"),
+    ("pay_premium_pct", "Pay premium vs industry-mix prediction (%)", "{:+.0f}%", "RdBu"),
 ]
 
 hover = (m["county"] + " County<br>Archetype: " + m["archetype"]

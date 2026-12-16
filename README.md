@@ -2,7 +2,7 @@
 
 Where in Pennsylvania do jobs pay well, come with strong benefits, and keep growing? This project combines four Bureau of Labor Statistics datasets to score all 67 Pennsylvania counties, map the results, and explain the differences.
 
-**Status:** Complete · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau:** [build guide and data](tableau/)
+**Status:** Complete · ![Pipeline](https://github.com/markdc21/pa-county-labor-benefits/actions/workflows/ci.yml/badge.svg) · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau:** [build guide and data](tableau/)
 
 ![Economic Vitality Index map](output/1_vitality_map.png)
 
@@ -62,11 +62,43 @@ Where in Pennsylvania do jobs pay well, come with strong benefits, and keep grow
 
 ![Public vs private](output/7_public_vs_private.png)
 
+## Advanced analysis
+
+**Shift-share decomposition (2019 to 2024).** Each county's private job change is split into a state effect (growing at the statewide rate), an industry-mix effect (holding fast- or slow-growing sectors) and a competitive effect (its sectors beating or trailing the same sectors statewide). The three parts add up exactly to the actual change. In 82% of counties the competitive effect is larger than the industry-mix effect, so where a county ended up depended more on how its own employers performed than on which industries it had. Pike (+11.3% of 2019 jobs), Bedford (+7.9%) and Mifflin (+5.7%) outperformed. Cameron (−20.3%), Beaver (−15.5%) and Potter (−14.8%) fell furthest behind.
+
+![Shift-share](output/9_shift_share.png)
+
+**What drives county pay: regression.** An OLS model of average pay on industry shares and county size (HC3 robust errors, 62 counties with reliable data) explains 69% of the variation in pay. Each extra percentage point of jobs in knowledge and finance sectors adds about $1,030 to a county's average pay, and manufacturing adds about $385, both significant at the 1% level. The model's leftover, the **pay premium**, shows which counties pay more than their industry mix predicts: Wyoming (+40%, home to a large consumer-products plant), Montour (+30%, Geisinger's medical center) and Clinton (+21%). Erie (−16%) and Cambria (−16%) pay the least relative to their mix. Full output: [output/pay_regression.txt](output/pay_regression.txt).
+
+![Regression](output/11_pay_regression.png)
+
+![Pay premium map](output/10_pay_premium_map.png)
+
+**Is the index robust? Monte Carlo sensitivity.** The index weights its four pillars equally, which is a judgment call. I re-ranked every county under 10,000 random weightings. Chester, Montour and Montgomery stay in the top 10 under every one, and Cumberland under 98%. Philadelphia's rank swings the most (from 4th to 47th), because it is strong on pay and benefits but weak on unemployment.
+
+![Rank sensitivity](output/12_rank_sensitivity.png)
+
+## SQL layer
+
+`src/sql_layer.py` loads the processed tables into a DuckDB database and runs the analyst queries in [`sql/`](sql/), saving each result to `output/sql/`. They use CTEs, window functions (`RANK`, `NTILE`, partitioned averages) and conditional aggregation:
+
+| Query | Question it answers |
+|---|---|
+| `01_vitality_ranking.sql` | County ranking, each pillar's score, rank within archetype, and the pillar holding each county back |
+| `02_sector_job_change.sql` | Which sectors added and lost jobs, using only cells disclosed in both years |
+| `03_recovery_timing.sql` | Each county's 2020 drop and the year it got back to its 2019 job count |
+| `04_archetype_scorecard.sql` | Employment-weighted pay, benefits, unemployment and growth by archetype |
+| `05_pay_vs_regional_peers.sql` | Each county's pay against its archetype peers, and its statewide pay quartile |
+
+## Testing and automation
+
+`tests/test_pipeline.py` has 9 data-quality and method checks, for example: all 67 counties appear exactly once, ECEC components add up to the published totals, modeled benefits stay within the published industry range, and the shift-share parts add up to the actual change. A GitHub Actions workflow rebuilds every output from the raw data and runs the tests on each push. `./run_all.sh --fetch` refreshes the data from the BLS and rebuilds everything.
+
 ## Dashboard
 
 The metrics are built to answer the questions benefits consultants, site-selection teams and regional economists look at in their own dashboards: total compensation cost, labor market tightness, growth trend, industry specialization, and a single comparable score benchmarked to the state.
 
-- **Web version** (no login): [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/). It has a county map with eight switchable metrics, hover details for every county, and a sortable scorecard.
+- **Web version** (no login): [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/). It has a county map with ten switchable metrics (including the shift-share and pay-premium results), hover details for every county, and a sortable scorecard.
 - **Tableau version:** the [tableau/](tableau/) folder has three Tableau-ready CSVs and a step-by-step guide to the four-view dashboard (map, scorecard, trend and industry drill-down).
 
 ## Method
@@ -100,7 +132,12 @@ data/processed/    county_metrics.csv, county_sectors.csv, county_trend.csv
 src/fetch_bls.py   downloads fresh data from the BLS
 src/build_dataset.py  cleaning, benefits model, index and archetypes
 src/analysis.py    charts and headline numbers
+src/advanced.py    shift-share, pay regression, index sensitivity (Monte Carlo)
+src/sql_layer.py   DuckDB database + analyst queries in sql/
 src/dashboard.py   builds the interactive web dashboard (docs/index.html)
+sql/               SQL queries (CTEs, window functions)
+tests/             pytest data-quality and method tests
+.github/workflows/ CI: rebuild everything and run the tests on every push
 tableau/           Tableau-ready data and dashboard build guide
 output/            charts and findings.json
 ```
@@ -108,15 +145,13 @@ output/            charts and findings.json
 ## How to run
 
 ```bash
-pip install -r requirements.txt
-python src/fetch_bls.py      # optional: refresh the raw data
-python src/build_dataset.py
-python src/analysis.py
-python src/dashboard.py
+pip install -r requirements.txt pytest
+./run_all.sh            # rebuild every output and run the tests
+./run_all.sh --fetch    # same, after downloading fresh BLS data
 ```
 
 ---
 
 This project expands my earlier analysis of BLS employer benefit costs by industry (March to April 2026), which found an 83% public-private benefits premium and large gaps between industries. This version adds county-level geography, labor market trends and a composite index.
 
-Tools: Python (pandas, Matplotlib, Plotly), Tableau, BLS public APIs.
+Tools: Python (pandas, statsmodels, Matplotlib, Plotly), SQL (DuckDB), Tableau, pytest, GitHub Actions, BLS public APIs.
