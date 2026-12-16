@@ -6,6 +6,12 @@ Where in Pennsylvania do jobs pay well, come with strong benefits, and keep grow
 
 ![Economic Vitality Index map](output/1_vitality_map.png)
 
+## Origin
+
+This project started with my internship at Segal, where I researched faculty benefits programs across more than 50 colleges and universities. Seeing how much benefit packages varied from one employer to the next made me curious about the same question across Pennsylvania: which counties offer the richest benefits, which offer the least, and why. My first version analyzed BLS benefit costs by industry. This version takes it down to all 67 counties.
+
+**The answer, in short:** employers in Chester ($19.17 an hour), Fulton, Montgomery, Cameron and Northumberland spend the most on benefits, while Pike ($12.19), Monroe, Snyder, Carbon and Wayne spend the least. The gap comes from industry mix. Counties built on finance, professional services and manufacturing carry rich insurance and retirement benefits, while counties built on tourism and food service do not.
+
 ## Summary
 
 **Purpose.** Employers, benefits consultants and economic development teams all ask the same question about a region: what does the labor market look like there, and what does it cost to compete for workers? Public data answers parts of that question, but in separate places. The BLS reports wages and jobs by county (QCEW), unemployment by county (LAUS), and benefit costs only nationally and by region (ECEC). This project joins them into one county scorecard.
@@ -152,6 +158,6 @@ pip install -r requirements.txt pytest
 
 ---
 
-This project expands my earlier analysis of BLS employer benefit costs by industry (March to April 2026), which found an 83% public-private benefits premium and large gaps between industries. This version adds county-level geography, labor market trends and a composite index.
+This project expands my earlier analysis of BLS employer benefit costs by industry (March to April 2026), which I started after my benefits consulting internship at Segal,, which found an 83% public-private benefits premium and large gaps between industries. This version adds county-level geography, labor market trends and a composite index.
 
 Tools: Python (pandas, statsmodels, Matplotlib, Plotly), SQL (DuckDB), Tableau, pytest, GitHub Actions, BLS public APIs.
