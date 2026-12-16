@@ -167,4 +167,4 @@ pip install -r requirements.txt pytest
 
 ---
 
-Tools: Python (pandas, statsmodels, Matplotlib, Plotly), SQL (DuckDB), Tableau, pytest, GitHub Actions, BLS public APIs.
+Tools: Python, SQL, Tableau, pytest, GitHub Actions, BLS public APIs.
