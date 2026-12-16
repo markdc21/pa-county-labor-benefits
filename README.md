@@ -74,7 +74,7 @@ Where in Pennsylvania do jobs pay well, come with strong benefits, and keep grow
 
 ![Pay premium map](output/10_pay_premium_map.png)
 
-**Is the index robust? Monte Carlo sensitivity.** The index weights its four pillars equally, which is a judgment call. I re-ranked every county under 10,000 random weightings. Chester, Montour and Montgomery stay in the top 10 under every one, and Cumberland under 98%. Philadelphia's rank swings the most (from 4th to 47th), because it is strong on pay and benefits but weak on unemployment.
+**Is the index robust? Monte Carlo sensitivity.** The index weights its four pillars equally, which is a judgment call. I re-ranked every county under 10,000 random weightings. Chester, Montour and Montgomery stay in the top 10 under every one, and Cumberland under 98%. Among the top 15, Philadelphia's rank swings the most (from 4th to 47th), because it is strong on pay and benefits but weak on unemployment.
 
 ![Rank sensitivity](output/12_rank_sensitivity.png)
 
