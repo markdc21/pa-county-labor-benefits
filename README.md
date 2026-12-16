@@ -1,0 +1,122 @@
+# Pennsylvania Jobs, Pay & Benefits Atlas
+
+Where in Pennsylvania do jobs pay well, come with strong benefits, and keep growing? This project combines four Bureau of Labor Statistics datasets to score all 67 Pennsylvania counties, map the results, and explain the differences.
+
+**Status:** Complete · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau:** [build guide and data](tableau/)
+
+![Economic Vitality Index map](output/1_vitality_map.png)
+
+## Summary
+
+**Purpose.** Employers, benefits consultants and economic development teams all ask the same question about a region: what does the labor market look like there, and what does it cost to compete for workers? Public data answers parts of that question, but in separate places. The BLS reports wages and jobs by county (QCEW), unemployment by county (LAUS), and benefit costs only nationally and by region (ECEC). This project joins them into one county scorecard.
+
+**Approach.** I pulled 2014 to 2024 employment and pay for every county, private-sector jobs by industry, 2024 unemployment rates, and the June 2026 ECEC benefit cost tables. Because the BLS does not publish benefit costs by county, I built a model that weights each industry's benefit cost by how many people that industry employs in each county, then scales it to the Middle Atlantic region. The four measures (pay, unemployment, job growth and benefits) are combined into an Economic Vitality Index where Pennsylvania equals 100, following the approach the North Carolina Department of Commerce uses for its county index.
+
+**Findings.** Pennsylvania has more jobs than before the pandemic (+1.6%), but the recovery is narrow: 44 of 67 counties, holding 46% of the state's jobs, are still below their 2019 job count. After inflation, the average paycheck grew only 1.7% over five years, and it fell in 33 counties. Health care added about 60,000 private jobs, roughly 58% of all private job gains, while administrative services, finance and retail shed jobs. Benefits follow industry: a county's share of tourism and food service jobs alone explains most of the variation in its estimated benefit costs (correlation −0.83).
+
+**Implications.** For an employer choosing a location, the southeast suburbs (Chester, Montgomery) offer the strongest labor markets but the highest total compensation cost, about $19 per hour in benefits on top of wages. For benefits strategy, tourism-heavy counties (Pike, Monroe, Sullivan) are where workers have the least coverage and where a richer package stands out most to job seekers. For policymakers, the counties that have not recovered are mostly in the energy and manufacturing belt of western Pennsylvania, where jobs and real pay are both shrinking.
+
+## Key findings
+
+- **The recovery is uneven.** Statewide jobs are 1.6% above 2019, but 44 counties are still below. Beaver (−13.9%), Cameron (−12.7%) and Potter (−11.5%) lost the most. Pike (+7.9%), Bedford (+7.1%) and Montour (+7.0%) grew the most.
+- **Real pay barely moved.** Average pay rose 24.7% in dollars from 2019 to 2024, but prices rose 22.7%, leaving a 1.7% real gain. Real pay fell in 33 of 67 counties, including Sullivan (−10.3%) and Beaver (−10.0%).
+- **Health care carried the job market.** Health care and social assistance added about 60,000 private jobs, and transportation and warehousing added 32,000. Administrative services (−32,000), finance and insurance (−32,000) and retail (−23,000) shrank.
+- **The richest counties have not fully recovered.** The three knowledge and finance hubs (Allegheny, Chester, Montgomery) pay the most ($83,600 on average) but have 2.3% fewer jobs than in 2019.
+- **Benefits are set by industry mix.** Information workers receive $29.82 an hour in benefits, 7.3 times the $4.08 in leisure and hospitality. At the county level, estimated benefits range from $19.17 an hour in Chester to $12.19 in Pike, a $7 gap.
+- **Government jobs carry 83% richer benefits.** State and local government spends $25.78 an hour on benefits versus $14.07 in private industry. Pensions ($8.85 vs $1.57) and health insurance ($7.61 vs $3.48) account for nearly all of the gap.
+- **Top and bottom of the index.** Chester (115.5), Montour (112.2), Montgomery (111.9), Cumberland (103.3) and Allegheny (103.1) lead. Sullivan, Forest, Pike, Fayette and Huntingdon trail.
+
+| County archetype | Counties | Jobs (2024) | Avg pay | Est. benefits $/hr | Jobs vs 2019 | Avg index |
+|---|---|---|---|---|---|---|
+| Knowledge & finance | 3 | 1,427,742 | $83,568 | $18.41 | −2.3% | 110.2 |
+| Eds & meds | 6 | 1,199,951 | $77,860 | $17.50 | +0.8% | 96.0 |
+| Logistics & distribution | 8 | 789,783 | $60,515 | $16.99 | +0.9% | 94.3 |
+| Diversified | 4 | 447,956 | $62,842 | $16.69 | +1.0% | 94.6 |
+| Manufacturing | 32 | 1,441,044 | $57,351 | $16.69 | −1.6% | 90.7 |
+| Energy & natural resources | 6 | 174,796 | $63,568 | $16.83 | −3.4% | 90.3 |
+| Tourism & hospitality | 8 | 222,221 | $54,410 | $14.73 | 0.0% | 85.5 |
+
+## Charts
+
+**Estimated employer benefits cost per hour, by county**
+
+![Benefits map](output/2_benefits_map.png)
+
+**Job growth since 2019: most of the state is still below its pre-pandemic level**
+
+![Job growth map](output/3_job_growth_map.png)
+
+**Benefits by industry (the original question of this project, refreshed with June 2026 data)**
+
+![Benefits by industry](output/4_benefits_by_industry.png)
+
+**Pay and benefits move together**
+
+![Pay vs benefits](output/5_pay_vs_benefits.png)
+
+**Recovery by county archetype**
+
+![Recovery by archetype](output/6_recovery_by_archetype.png)
+
+**Public vs private benefits**
+
+![Public vs private](output/7_public_vs_private.png)
+
+## Dashboard
+
+The metrics are built to answer the questions benefits consultants, site-selection teams and regional economists look at in their own dashboards: total compensation cost, labor market tightness, growth trend, industry specialization, and a single comparable score benchmarked to the state.
+
+- **Web version** (no login): [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/). It has a county map with eight switchable metrics, hover details for every county, and a sortable scorecard.
+- **Tableau version:** the [tableau/](tableau/) folder has three Tableau-ready CSVs and a step-by-step guide to the four-view dashboard (map, scorecard, trend and industry drill-down).
+
+## Method
+
+1. **Data.** All data comes from the BLS (see `src/fetch_bls.py`):
+   - QCEW annual averages, 2014 to 2024: employment, establishments and average pay for every county, plus private-sector employment, pay and location quotients by NAICS sector for 2019 and 2024.
+   - LAUS: monthly unemployment rate for each county, averaged over 2024, plus the latest month (October 2026).
+   - ECEC, June 2026: employer cost per hour worked for wages and five benefit categories, by industry, region and ownership.
+2. **Benefits model.** For each county, every private sector's 2024 employment is multiplied by the national ECEC benefit cost for that industry and summed, giving a benefit cost per hour that reflects the county's job mix. Each component is then scaled by the ratio of Middle Atlantic to national costs (for example, insurance ×1.30), since Pennsylvania sits in that region.
+3. **Economic Vitality Index.** Four pillars, each scored so that Pennsylvania equals 100, then averaged with equal weights:
+   - Pay: county average pay ÷ state average pay
+   - Unemployment: state rate ÷ county rate (inverted, so lower unemployment scores higher)
+   - Job growth: (1 + county growth since 2019) ÷ (1 + state growth)
+   - Benefits: county estimated benefits ÷ state average
+4. **Archetypes.** Sectors are grouped into six export clusters (knowledge and finance, eds and meds, manufacturing, logistics, tourism, energy and resources). Each county is labeled by the cluster where its share of jobs most exceeds the statewide share, if the surplus is at least 3 percentage points; otherwise it is "Diversified". I used the surplus rather than the location quotient because a location quotient exaggerates very small sectors (Greene County's few thousand gas jobs give an LQ of 48).
+5. **Real pay.** Nominal pay is converted to 2024 dollars with the CPI-U annual average (255.657 in 2019, 313.689 in 2024).
+
+## Data checks and limitations
+
+- Every county appears exactly once per year. The 67 counties add up to 95% to 97% of the statewide job count; the rest are jobs the BLS cannot assign to a county (statewide or unknown location), so statewide figures use the official state total.
+- The BLS suppresses a sector when it would reveal a single employer. The model covers at least 75% of private jobs in 62 counties. The other 5 (Forest, Huntingdon, Potter, Sullivan and Union) are flagged "Limited" and excluded from the scatter chart.
+- Ownership rows are also suppressed in a few counties (for example state government in Centre County, home of Penn State), so their public-sector share is left blank.
+- The benefits estimate captures differences in industry mix only. Two hospitals in different counties are assumed to pay the same benefits, so true local variation is likely wider than shown.
+- ECEC figures are for June 2026, while employment weights are 2024 annual averages, the latest full year in QCEW.
+
+## Repository structure
+
+```
+data/raw/          BLS extracts as downloaded (December 2026 snapshot)
+data/processed/    county_metrics.csv, county_sectors.csv, county_trend.csv
+src/fetch_bls.py   downloads fresh data from the BLS
+src/build_dataset.py  cleaning, benefits model, index and archetypes
+src/analysis.py    charts and headline numbers
+src/dashboard.py   builds the interactive web dashboard (docs/index.html)
+tableau/           Tableau-ready data and dashboard build guide
+output/            charts and findings.json
+```
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+python src/fetch_bls.py      # optional: refresh the raw data
+python src/build_dataset.py
+python src/analysis.py
+python src/dashboard.py
+```
+
+---
+
+This project expands my earlier analysis of BLS employer benefit costs by industry (March to April 2026), which found an 83% public-private benefits premium and large gaps between industries. This version adds county-level geography, labor market trends and a composite index.
+
+Tools: Python (pandas, Matplotlib, Plotly), Tableau, BLS public APIs.

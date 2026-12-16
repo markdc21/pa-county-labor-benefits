@@ -1,0 +1,26 @@
+industry,total_comp,wages,total_benefits,paid_leave,supplemental_pay,insurance,retirement,legally_required
+Private industry workers,46.89,32.82,14.07,3.54,1.88,3.69,1.57,3.40
+Goods-producing industries,50.00,33.95,16.05,3.25,2.61,4.41,1.90,3.88
+Construction industry,51.96,36.13,15.84,2.63,2.49,3.90,2.39,4.42
+Manufacturing industry,48.62,32.50,16.12,3.64,2.62,4.72,1.60,3.53
+Service-providing industries,46.27,32.59,13.67,3.59,1.73,3.54,1.50,3.30
+"Trade, transportation, and utilities industry",39.66,28.14,11.51,2.60,1.24,3.17,1.46,3.05
+Wholesale trade industry,54.96,38.76,16.20,4.32,2.10,4.10,1.79,3.90
+Retail trade industry,27.07,20.71,6.36,1.36,0.58,1.63,0.54,2.25
+Transportation and warehousing industry,49.86,32.95,16.90,3.35,1.70,5.31,2.72,3.82
+Utilities industry,87.11,55.29,31.83,8.10,3.97,7.79,6.20,5.78
+Information industry,84.28,54.46,29.82,8.63,4.50,8.06,3.26,5.38
+Financial activities industry,66.05,43.23,22.81,6.04,3.78,6.43,2.44,4.13
+Finance and insurance industry,73.92,47.74,26.18,7.00,4.62,7.26,2.85,4.45
+Real estate and rental and leasing industry,43.53,30.35,13.19,3.30,1.36,4.06,1.26,3.21
+Professional and business services industry,59.80,41.55,18.24,5.20,2.67,4.36,1.94,4.07
+"Professional, scientific, and technical services industry",75.97,51.88,24.10,7.17,3.43,5.73,2.88,4.89
+Administrative and waste services industry,34.94,26.07,8.87,2.01,1.27,2.24,0.55,2.80
+Education and health services industry,50.61,35.70,14.90,4.18,1.74,3.90,1.60,3.48
+Educational services industry,55.85,40.16,15.70,4.64,0.45,4.26,2.54,3.81
+Health care and social assistance industry,49.93,35.13,14.80,4.12,1.90,3.85,1.48,3.44
+Hospitals industry,66.85,43.88,22.97,6.40,3.29,5.99,2.98,4.31
+Nursing and residential care facilities industry,34.04,24.62,9.42,2.34,1.10,2.77,0.60,2.61
+Leisure and hospitality industry,21.33,17.25,4.08,0.72,0.30,0.88,0.27,1.91
+Accommodation and food services industry,20.03,16.18,3.85,0.63,0.28,0.86,0.25,1.82
+Other services industry,37.95,28.11,9.85,2.57,0.63,2.46,1.29,2.89

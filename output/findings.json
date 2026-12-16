@@ -1,0 +1,64 @@
+{
+  "pa_jobs_2019_2024": 0.01590525699728018,
+  "counties_below_2019": 44,
+  "emp_share_below_2019": 0.4559363884552852,
+  "pa_real_pay_growth": 0.01666463155960618,
+  "top5": [
+    "Chester",
+    "Montour",
+    "Montgomery",
+    "Cumberland",
+    "Allegheny"
+  ],
+  "bottom5": [
+    "Sullivan",
+    "Forest",
+    "Pike",
+    "Fayette",
+    "Huntingdon"
+  ],
+  "corr_pay_benefits": 0.5117084727188487,
+  "benefits_gap_hr": 6.977363489744148,
+  "benefits_max": "Chester",
+  "benefits_min": "Pike",
+  "healthcare_share_of_job_gains": 0.5820745511319282,
+  "sector_change": {
+    "Administrative & waste services": -31929.0,
+    "Finance & insurance": -31628.0,
+    "Retail trade": -23063.0,
+    "Accommodation & food services": -12765.0,
+    "Manufacturing": -11763.0,
+    "Information": -9362.0,
+    "Wholesale trade": -8372.0,
+    "Mining, oil & gas": -5778.0,
+    "Management of companies": -1649.0,
+    "Other services": -1205.0,
+    "Professional & technical services": -927.0,
+    "Utilities": -248.0,
+    "Real estate": 1391.0,
+    "Agriculture & forestry": 1829.0,
+    "Educational services": 2333.0,
+    "Construction": 2356.0,
+    "Arts & recreation": 2488.0,
+    "Transportation & warehousing": 32432.0,
+    "Health care & social assistance": 59651.0
+  },
+  "archetype_counts": {
+    "Manufacturing": 32,
+    "Tourism & hospitality": 8,
+    "Logistics & distribution": 8,
+    "Energy & natural resources": 6,
+    "Eds & meds": 6,
+    "Diversified": 4,
+    "Knowledge & finance": 3
+  },
+  "archetype_recovery_2024": {
+    "Diversified": 101.0,
+    "Eds & meds": 100.8,
+    "Energy & natural resources": 96.6,
+    "Knowledge & finance": 97.7,
+    "Logistics & distribution": 100.9,
+    "Manufacturing": 98.4,
+    "Tourism & hospitality": 100.0
+  }
+}
