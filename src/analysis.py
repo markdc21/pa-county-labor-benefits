@@ -39,7 +39,7 @@ def pa_geometry():
     return json.loads(GEO.read_text())
 
 
-def choropleth(m, col, title, subtitle, fname, cmap=SEQ, norm=None, fmt="{:.0f}", label_top=5):
+def choropleth(m, col, title, subtitle, fname, cmap=SEQ, norm=None, fmt="{:.0f}", label_top=5, note=None):
     geo = pa_geometry()
     vals = m.set_index("area_fips")[col]
     names = m.set_index("area_fips")["county"]
@@ -57,13 +57,16 @@ def choropleth(m, col, title, subtitle, fname, cmap=SEQ, norm=None, fmt="{:.0f}"
             colors.append(vals.get(fips, np.nan))
         ring = np.array(polys[0][0])
         centers[fips] = ring.mean(axis=0)
+    cmap = cmap.copy()
+    cmap.set_bad("#d9d9d9")  # counties with no value draw light gray, explained by `note`
     pc = PatchCollection(patches, cmap=cmap, norm=norm, edgecolor="white", linewidth=0.8)
     pc.set_array(np.array(colors, dtype=float))
     ax.add_collection(pc)
     ax.autoscale_view()
     ax.set_aspect(1.3)
     ax.axis("off")
-    for fips in list(vals.sort_values(ascending=False).index[:label_top]) + list(vals.sort_values().index[:2]):
+    v = vals.dropna()
+    for fips in list(v.sort_values(ascending=False).index[:label_top]) + list(v.sort_values().index[:2]):
         x, y = centers[fips]
         ax.annotate(f"{names[fips]}\n{fmt.format(vals[fips])}", (x, y), ha="center", va="center", fontsize=7.5,
                     color=TEXT, fontweight="bold",
@@ -73,6 +76,8 @@ def choropleth(m, col, title, subtitle, fname, cmap=SEQ, norm=None, fmt="{:.0f}"
     cb.ax.tick_params(labelsize=8, colors=MUTED)
     fig.text(0.05, 0.95, title, fontsize=14, fontweight="bold", color=TEXT)
     fig.text(0.05, 0.915, subtitle, fontsize=9.5, color=MUTED)
+    if note:
+        fig.text(0.05, 0.89, note, fontsize=9, color=MUTED)
     fig.text(0.05, 0.03, "Source: BLS QCEW, LAUS and ECEC. Analysis by Mark Damoc.", fontsize=7.5, color=MUTED)
     fig.savefig(OUT / fname, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -122,7 +127,7 @@ def main():
     ax.legend(ncol=5, frameon=False, loc="upper left", bbox_to_anchor=(0, 1.08), fontsize=8.5)
     ax.grid(axis="x", color=GRID)
     ax.set_axisbelow(True)
-    fig.suptitle("Information workers get 7.3x the benefits of leisure & hospitality workers",
+    fig.suptitle("Utilities workers get 7.8x the benefits of leisure & hospitality workers",
                  x=0.02, ha="left", fontweight="bold", fontsize=13, y=1.0)
     fig.savefig(OUT / "4_benefits_by_industry.png", bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -153,7 +158,7 @@ def main():
     plt.close(fig)
 
     # 6: employment trend by archetype (indexed 2019 = 100)
-    hl_trend = {"Knowledge & finance": BLUE, "Energy & natural resources": ORANGE, "Eds & meds": AQUA}
+    hl_trend = {"Knowledge & finance": BLUE, "Energy & natural resources": ORANGE, "Manufacturing": AQUA}
     t = trend[trend["area_fips"] != "42000"].merge(m[["area_fips", "archetype"]], on="area_fips")
     agg = t.groupby(["archetype", "year"])["annual_avg_emplvl"].sum().unstack(0)
     agg = 100 * agg / agg.loc[2019]
@@ -162,6 +167,9 @@ def main():
     ypos = ends.copy()
     for i in range(1, len(ypos)):  # nudge end labels apart so they don't collide
         ypos.iloc[i] = max(ypos.iloc[i], ypos.iloc[i - 1] + 0.75)
+    for arch in ypos.index:  # keep labels off the dotted 2019 = 100 reference line
+        if abs(ypos[arch] - 100) < 0.3:
+            ypos[arch] = 100.3 if ypos[arch] >= 100 else 99.7
     for arch in agg.columns:
         on = arch in hl_trend
         ax.plot(agg.index, agg[arch], color=hl_trend.get(arch, GRAY), lw=2.4 if on else 1.4, alpha=1 if on else 0.7)
@@ -172,12 +180,18 @@ def main():
     ax.set_xticks(range(2014, 2025, 2))
     ax.set_ylabel("Employment index (2019 = 100)")
     ax.grid(axis="y", color=GRID)
-    ax.set_title("Pennsylvania's richest counties and its gas counties still have fewer jobs than in 2019", loc="left")
+    below = ends[ends < 99.95]
+    assert set(below.index) == set(hl_trend), "highlighted archetypes should be the ones still below 2019"
+    n_mfg = int((m["archetype"] == "Manufacturing").sum())
+    ax.set_title("Manufacturing, knowledge and energy counties still have fewer jobs than in 2019\n", loc="left")
+    ax.text(0, 1.02, f"{len(below)} of {len(ends)} county types are below 2019, including manufacturing, the largest "
+            f"({n_mfg} counties). Jobs summed across each type, 2019 = 100",
+            transform=ax.transAxes, fontsize=8.5, color=MUTED)
     fig.savefig(OUT / "6_recovery_by_archetype.png", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
     # 7: public vs private
-    comp = ["Paid leave", "Supplemental pay", "Health insurance", "Retirement and savings", "Legally required benefits"]
+    comp = ["Paid leave", "Supplemental pay", "Insurance", "Retirement and savings", "Legally required benefits"]
     fig, ax = plt.subplots(figsize=(10, 4.6))
     y = np.arange(len(comp))
     ax.barh(y + 0.2, own.loc[comp, "private_industry"], height=0.38, color=BLUE, label="Private industry", edgecolor="white")
@@ -193,7 +207,11 @@ def main():
     ax.legend(frameon=False, loc="lower right")
     ax.grid(axis="x", color=GRID)
     ax.set_axisbelow(True)
-    ax.set_title("Government benefits run 83% richer, mostly from pensions and health insurance", loc="left")
+    prem = own.loc["Total benefits", "state_local_government"] / own.loc["Total benefits", "private_industry"] - 1
+    ax.set_title(f"Government benefits run {prem:.0%} richer, mostly from pensions and insurance\n", loc="left")
+    ax.text(0, 1.02, f"Total benefits: \\${own.loc['Total benefits', 'state_local_government']:.2f} vs "
+            f"\\${own.loc['Total benefits', 'private_industry']:.2f} per hour. The five components add to the total "
+            "(insurance is mostly health)", transform=ax.transAxes, fontsize=8.5, color=MUTED)
     fig.savefig(OUT / "7_public_vs_private.png", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

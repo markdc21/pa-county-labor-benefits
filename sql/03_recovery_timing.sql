@@ -19,4 +19,4 @@ SELECT
 FROM base b
 LEFT JOIN recovered r USING (area_fips)
 GROUP BY b.county, r.recovery_year
-ORDER BY vs_2019_pct;
+ORDER BY vs_2019_pct, county;

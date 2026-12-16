@@ -89,9 +89,12 @@ def main():
                "Shift-share, private sector 2019-2024. Blue = local industries outgrew the same industries statewide",
                "8_competitive_effect_map.png", cmap=DIV, norm=TwoSlopeNorm(0, -15, 15), fmt="{:+.1f}%")
 
-    top = pd.concat([ss.nlargest(6, "competitive_effect_pct"), ss.nsmallest(6, "competitive_effect_pct")])
-    top = top[top["emp_2019"] > 5000].sort_values("competitive_effect_pct")
-    fig, ax = plt.subplots(figsize=(10, 5.2))
+    qual = ss.merge(m[["area_fips", "data_quality"]], on="area_fips")
+    elig = qual[(qual["emp_2019"] > 5000) & (qual["data_quality"] == "Good")]
+    small = qual[~qual["area_fips"].isin(elig["area_fips"])].nsmallest(1, "competitive_effect_pct").iloc[0]
+    top = pd.concat([elig.nlargest(6, "competitive_effect_pct"), elig.nsmallest(6, "competitive_effect_pct")]) \
+        .sort_values("competitive_effect_pct")
+    fig, ax = plt.subplots(figsize=(10, 6))
     y = np.arange(len(top))
     ax.barh(y + 0.2, top["mix_effect_pct"], height=0.38, color=GRAY, label="Industry-mix effect")
     ax.barh(y - 0.2, top["competitive_effect_pct"], height=0.38, color=BLUE, label="Competitive effect")
@@ -101,7 +104,11 @@ def main():
     ax.legend(frameon=False, loc="lower right")
     ax.grid(axis="x", color=GRID)
     ax.set_axisbelow(True)
-    ax.set_title("Local competitiveness, not industry mix, separates the winners from the laggards", loc="left")
+    ax.axhline(5.5, color=GRID, lw=1)
+    ax.set_title("Local competitiveness, not industry mix, separates the winners from the laggards\n\n", loc="left")
+    ax.text(0, 1.02, f"Top 6 and bottom 6 of {len(elig)} counties with 5,000+ private jobs in 2019 and good BLS coverage. "
+            f"Smaller and limited-data counties are left out,\nincluding {small['county']} ({small['competitive_effect_pct']:+.1f}%), the steepest decline",
+            transform=ax.transAxes, fontsize=8.5, color=MUTED)
     fig.savefig(OUT / "9_shift_share.png", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -112,7 +119,9 @@ def main():
         .to_csv(PROC / "county_pay_premium.csv", index=False)
     choropleth(d, "pay_premium_pct", "Pay premium: actual pay vs what the county's industry mix predicts",
                f"OLS on industry shares and county size (R² = {model.rsquared:.2f}). Blue = pays more than its mix predicts",
-               "10_pay_premium_map.png", cmap=DIV, norm=TwoSlopeNorm(0, -20, 20), fmt="{:+.0f}%")
+               "10_pay_premium_map.png", cmap=DIV, norm=TwoSlopeNorm(0, -20, 20), fmt="{:+.0f}%",
+               note=f"Gray = limited BLS data, left out of the model. Color scale stops at ±20%; "
+                    f"{d.loc[d['pay_premium_pct'].idxmax(), 'county']} is {d['pay_premium_pct'].max():+.0f}%")
 
     coefs = model.params.drop(["Intercept", "log_emp"])
     ci = model.conf_int().loc[coefs.index]
@@ -138,7 +147,7 @@ def main():
     # ---------- 3. sensitivity ----------
     sens = sensitivity(m)
     sens.to_csv(PROC / "vitality_rank_sensitivity.csv", index=False)
-    show = sens.head(15).iloc[::-1]
+    show = sens.nsmallest(15, "base_rank").sort_values("base_rank").iloc[::-1]  # rows follow the dot
     fig, ax = plt.subplots(figsize=(9, 5.4))
     for i, r in enumerate(show.itertuples()):
         ax.plot([r.rank_p05, r.rank_p95], [i, i], color=BLUE, lw=6, alpha=0.35, solid_capstyle="round")
@@ -148,7 +157,8 @@ def main():
     ax.set_xlabel("Rank (dot = equal weights; bar = 90% of 10,000 random weightings)")
     ax.set_xlim(0, max(show["rank_p95"]) + 14)
     ax.grid(axis="x", color=GRID)
-    ax.set_title("The top of the index is robust to how the pillars are weighted", loc="left")
+    ax.set_title("The top of the index is robust to how the pillars are weighted\n", loc="left")
+    ax.text(0, 1.02, "Top 15 counties under equal weights, in that order", transform=ax.transAxes, fontsize=8.5, color=MUTED)
     fig.savefig(OUT / "12_rank_sensitivity.png", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

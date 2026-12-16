@@ -1,5 +1,7 @@
 # Tableau dashboard
 
+**Published version:** [PA County Labor Atlas on Tableau Public](https://public.tableau.com/views/PennsylvaniaCountyLaborAtlas/PACountyLaborAtlas)
+
 ## Quick start (about 2 minutes)
 
 `PA_Atlas.twbx` is a ready-made packaged workbook with the data inside it. It has three sheets (vitality map, county ranking, pay vs. benefits) and a combined **PA Atlas** dashboard.
@@ -26,6 +28,8 @@ The three CSVs in this folder are ready for Tableau Public (free). Each has a `c
 2. Add `county_sectors.csv` and `county_trend.csv` as **related tables** (relationship on `area_fips`).
 3. In the data pane, set `county` → Geographic Role → **County** and `state` → **State/Province**. Set `area_fips` to a string.
 
+**Before building the trend view:** `county_trend.csv` includes a statewide row (`area_fips` = 42000, county "Pennsylvania (statewide)"). It has no archetype, so it shows up as **Null** in Tableau. Add `area_fips` to Filters and exclude 42000.
+
 ## 2. Calculated fields
 
 ```
@@ -50,7 +54,12 @@ IF [vitality_index] >= 100 THEN "Above PA" ELSE "Below PA" END
 1. **Map.** Drag `county` to the view. Put `Selected Metric` on Color, using a diverging Red-Blue palette centered at 100 for the index (0 for growth). Add `vitality_rank`, `archetype` and `top_specialization` to the tooltip.
 2. **KPI tiles.** Four text sheets: statewide jobs vs 2019 (+1.6%), counties below 2019 (44 of 67), real pay growth (+1.7%), benefits gap ($6.98/hr).
 3. **Scorecard.** `county` on rows, sorted by `vitality_rank`, with the four pillar scores (`idx_pay`, `idx_unemployment`, `idx_job_growth`, `idx_benefits`) as a highlight table.
-4. **Recovery trend.** From `county_trend`: `year` on Columns, `emp_index_2019_100` on Rows, `archetype` on Color. Add a reference line at 100.
+4. **Recovery trend.** From `county_trend` (with 42000 excluded): `year` on Columns, `archetype` on Color, and on Rows this employment-weighted index instead of averaging `emp_index_2019_100`, which would let a 600-job county count as much as Philadelphia:
+   ```
+   // Employment index, 2019 = 100 (Compute Using: year)
+   SUM([annual_avg_emplvl]) / WINDOW_SUM(SUM(IF [year] = 2019 THEN [annual_avg_emplvl] END)) * 100
+   ```
+   Set the table calculation to compute along `year`, then add a reference line at 100.
 5. **Industry drill-down.** From `county_sectors`: `sector` on Rows, `emp_2024` on Columns, `lq_emp_2024` on Color, filtered by the county selected on the map.
 6. **Pay vs benefits scatter.** `avg_annual_pay_2024` vs `est_total_benefits_hr`, size by `employment_2024`, color by `archetype`, filtered to `data_quality = Good`.
 

@@ -2,7 +2,7 @@
 
 Where in Pennsylvania do jobs pay well, come with strong benefits, and keep growing? This project combines four Bureau of Labor Statistics datasets to score all 67 Pennsylvania counties, map the results, and explain the differences.
 
-**Status:** Complete · ![Pipeline](https://github.com/markdc21/pa-county-labor-benefits/actions/workflows/ci.yml/badge.svg) · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau:** [workbook and data](tableau/)
+**Status:** Complete · ![Pipeline](https://github.com/markdc21/pa-county-labor-benefits/actions/workflows/ci.yml/badge.svg) · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau Public:** [PA County Labor Atlas](https://public.tableau.com/views/PennsylvaniaCountyLaborAtlas/PACountyLaborAtlas)
 
 ![Economic Vitality Index map](output/1_vitality_map.png)
 
@@ -28,8 +28,8 @@ This project started with my internship at Segal, where I researched faculty ben
 - **Real pay barely moved.** Average pay rose 24.7% in dollars from 2019 to 2024, but prices rose 22.7%, leaving a 1.7% real gain. Real pay fell in 33 of 67 counties, including Sullivan (−10.3%) and Beaver (−10.0%).
 - **Health care carried the job market.** Health care and social assistance added about 60,000 private jobs, and transportation and warehousing added 32,000. Administrative services (−32,000), finance and insurance (−32,000) and retail (−23,000) shrank.
 - **The richest counties have not fully recovered.** The three knowledge and finance hubs (Allegheny, Chester, Montgomery) pay the most ($83,600 on average) but have 2.3% fewer jobs than in 2019.
-- **Benefits are set by industry mix.** Information workers receive $29.82 an hour in benefits, 7.3 times the $4.08 in leisure and hospitality. At the county level, estimated benefits range from $19.17 an hour in Chester to $12.19 in Pike, a $7 gap.
-- **Government jobs carry 83% richer benefits.** State and local government spends $25.78 an hour on benefits versus $14.07 in private industry. Pensions ($8.85 vs $1.57) and health insurance ($7.61 vs $3.48) account for nearly all of the gap.
+- **Benefits are set by industry mix.** Utilities workers receive $31.83 an hour in benefits, 7.8 times the $4.08 in leisure and hospitality, with information ($29.82) close behind. At the county level, estimated benefits range from $19.17 an hour in Chester to $12.19 in Pike, a $7 gap.
+- **Government jobs carry 83% richer benefits.** State and local government spends $25.78 an hour on benefits versus $14.07 in private industry. Pensions ($8.85 vs $1.57) and insurance ($7.79 vs $3.69, almost all of it health) account for nearly all of the gap.
 - **Top and bottom of the index.** Chester (115.5), Montour (112.2), Montgomery (111.9), Cumberland (103.3) and Allegheny (103.1) lead. Sullivan, Forest, Pike, Fayette and Huntingdon trail.
 
 | County archetype | Counties | Jobs (2024) | Avg pay | Est. benefits $/hr | Jobs vs 2019 | Avg index |
@@ -70,7 +70,7 @@ This project started with my internship at Segal, where I researched faculty ben
 
 ## Advanced analysis
 
-**Shift-share decomposition (2019 to 2024).** Each county's private job change is split into a state effect (growing at the statewide rate), an industry-mix effect (holding fast- or slow-growing sectors) and a competitive effect (its sectors beating or trailing the same sectors statewide). The three parts add up exactly to the actual change. In 82% of counties the competitive effect is larger than the industry-mix effect, so where a county ended up depended more on how its own employers performed than on which industries it had. Pike (+11.3% of 2019 jobs), Bedford (+7.9%) and Mifflin (+5.7%) outperformed. Cameron (−20.3%), Beaver (−15.5%) and Potter (−14.8%) fell furthest behind.
+**Shift-share decomposition (2019 to 2024).** Each county's private job change is split into a state effect (growing at the statewide rate), an industry-mix effect (holding fast- or slow-growing sectors) and a competitive effect (its sectors beating or trailing the same sectors statewide). The three parts add up exactly to the actual change. In 82% of counties the competitive effect is larger than the industry-mix effect, so where a county ended up depended more on how its own employers performed than on which industries it had. Pike (+11.3% of 2019 jobs), Bedford (+7.9%) and Mifflin (+5.7%) outperformed. Cameron (−20.3%), Beaver (−15.5%) and Potter (−14.8%) fell furthest behind. The chart shows the top and bottom six among the 60 counties with at least 5,000 private jobs and good BLS coverage, so very small counties like Cameron are left out of it.
 
 ![Shift-share](output/9_shift_share.png)
 
@@ -105,7 +105,7 @@ This project started with my internship at Segal, where I researched faculty ben
 The metrics are built to answer the questions benefits consultants, site-selection teams and regional economists look at in their own dashboards: total compensation cost, labor market tightness, growth trend, industry specialization, and a single comparable score benchmarked to the state.
 
 - **Web version** (no login): [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/). It has a county map with ten switchable metrics (including the shift-share and pay-premium results), hover details for every county, and a sortable scorecard.
-- **Tableau version:** [tableau/PA_Atlas.twbx](tableau/PA_Atlas.twbx) is a packaged workbook (map, ranking and pay-vs-benefits on one dashboard) that opens in the free Tableau Public app. The folder also has three Tableau-ready CSVs and a step-by-step guide to the four-view dashboard (map, scorecard, trend and industry drill-down).
+- **Tableau version:** [live on Tableau Public](https://public.tableau.com/views/PennsylvaniaCountyLaborAtlas/PACountyLaborAtlas). The source is [tableau/PA_Atlas.twbx](tableau/PA_Atlas.twbx), a packaged workbook (map, ranking and pay-vs-benefits on one dashboard) that opens in the free Tableau Public app. The folder also has three Tableau-ready CSVs and a step-by-step guide to the four-view dashboard (map, scorecard, trend and industry drill-down).
 
 ## Method
 

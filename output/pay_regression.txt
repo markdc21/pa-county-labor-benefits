@@ -4,7 +4,7 @@ Dep. Variable:                  pay_k   R-squared:                       0.692
 Model:                            OLS   Adj. R-squared:                  0.659
 Method:                 Least Squares   F-statistic:                     14.02
 Date:                Wed, 16 Dec 2026   Prob (F-statistic):           1.32e-09
-Time:                        03:44:41   Log-Likelihood:                -196.45
+Time:                        04:50:48   Log-Likelihood:                -196.45
 No. Observations:                  62   AIC:                             406.9
 Df Residuals:                      55   BIC:                             421.8
 Df Model:                           6                                         
