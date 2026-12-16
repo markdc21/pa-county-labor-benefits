@@ -158,6 +158,6 @@ pip install -r requirements.txt pytest
 
 ---
 
-This project expands my earlier analysis of BLS employer benefit costs by industry (March to April 2026), which I started after my benefits consulting internship at Segal,, which found an 83% public-private benefits premium and large gaps between industries. This version adds county-level geography, labor market trends and a composite index.
+This project expands my earlier analysis of BLS employer benefit costs by industry (March to April 2026), which I started after my benefits consulting internship at Segal. That analysis found an 83% public-private benefits premium and large gaps between industries. This version adds county-level geography, labor market trends and a composite index.
 
 Tools: Python (pandas, statsmodels, Matplotlib, Plotly), SQL (DuckDB), Tableau, pytest, GitHub Actions, BLS public APIs.
