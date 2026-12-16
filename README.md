@@ -2,25 +2,27 @@
 
 Where in Pennsylvania do jobs pay well, come with strong benefits, and keep growing? This project combines four Bureau of Labor Statistics datasets to score all 67 Pennsylvania counties, map the results, and explain the differences.
 
-**Status:** Complete · ![Pipeline](https://github.com/markdc21/pa-county-labor-benefits/actions/workflows/ci.yml/badge.svg) · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau Public:** [PA County Labor Atlas](https://public.tableau.com/views/PennsylvaniaCountyLaborAtlas/PACountyLaborAtlas)
+![Pipeline](https://github.com/markdc21/pa-county-labor-benefits/actions/workflows/ci.yml/badge.svg) · **Interactive dashboard:** [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/) · **Tableau Public:** [PA County Labor Atlas](https://public.tableau.com/views/PennsylvaniaCountyLaborAtlas/PACountyLaborAtlas)
 
 ![Economic Vitality Index map](output/1_vitality_map.png)
+
+**Contents:** [Origin](#origin) · [Summary](#summary) · [Key findings](#key-findings) · [Charts](#charts) · [Advanced analysis](#advanced-analysis) · [SQL](#sql-layer) · [Dashboard](#dashboard) · [Method](#method) · [Data checks](#data-checks-and-limitations) · [How to run](#how-to-run)
 
 ## Origin
 
 This project started with my internship at Segal, where I researched faculty benefits programs across more than 50 colleges and universities. Seeing how much benefit packages varied from one employer to the next made me curious about the same question across Pennsylvania: which counties offer the richest benefits, which offer the least, and why. My first version analyzed BLS benefit costs by industry. This version takes it down to all 67 counties.
 
-**The answer, in short:** employers in Chester ($19.17 an hour), Fulton, Montgomery, Cameron and Northumberland spend the most on benefits, while Pike ($12.19), Monroe, Snyder, Carbon and Wayne spend the least. The gap comes from industry mix. Counties built on finance, professional services and manufacturing carry rich insurance and retirement benefits, while counties built on tourism and food service do not.
+**The answer, in short:** the BLS does not publish benefit costs by county, so I estimated them from each county's industry mix. On that estimate, Chester ($19.17 an hour), Fulton, Montgomery, Cameron and Northumberland have the richest benefits, and Pike ($12.19), Monroe, Snyder, Carbon and Wayne the leanest. Because the estimate is built from industry mix, the ranking tells you which counties are made up of high-benefit industries (finance, professional services, manufacturing) versus low-benefit ones (tourism and food service). It does not capture two employers in the same industry paying differently.
 
 ## Summary
 
 **Purpose.** Employers, benefits consultants and economic development teams all ask the same question about a region: what does the labor market look like there, and what does it cost to compete for workers? Public data answers parts of that question, but in separate places. The BLS reports wages and jobs by county (QCEW), unemployment by county (LAUS), and benefit costs only nationally and by region (ECEC). This project joins them into one county scorecard.
 
-**Approach.** I pulled 2014 to 2024 employment and pay for every county, private-sector jobs by industry, 2024 unemployment rates, and the June 2026 ECEC benefit cost tables. Because the BLS does not publish benefit costs by county, I built a model that weights each industry's benefit cost by how many people that industry employs in each county, then scales it to the Middle Atlantic region. The four measures (pay, unemployment, job growth and benefits) are combined into an Economic Vitality Index where Pennsylvania equals 100, following the approach the North Carolina Department of Commerce uses for its county index.
+**Approach.** I pulled 2014 to 2024 employment and pay for every county, private-sector jobs by industry, 2024 unemployment rates, and the June 2026 ECEC benefit cost tables. Because the BLS does not publish benefit costs by county, I built a model that weights each industry's benefit cost by how many people that industry employs in each county, then scales it to the Middle Atlantic region. The four measures (pay, unemployment, job growth and benefits) are combined into an Economic Vitality Index where Pennsylvania equals 100, similar in spirit to the North Carolina Department of Commerce's county tier rankings.
 
-**Findings.** Pennsylvania has more jobs than before the pandemic (+1.6%), but the recovery is narrow: 44 of 67 counties, holding 46% of the state's jobs, are still below their 2019 job count. After inflation, the average paycheck grew only 1.7% over five years, and it fell in 33 counties. Health care added about 60,000 private jobs, roughly 58% of all private job gains, while administrative services, finance and retail shed jobs. Benefits follow industry: a county's share of tourism and food service jobs alone explains most of the variation in its estimated benefit costs (correlation −0.83).
+**Findings.** Pennsylvania has more jobs than before the pandemic (+1.6%), but 44 of 67 counties, holding 46% of the state's jobs, are still below their 2019 job count, and real pay grew only 1.7% in five years. Health care accounted for roughly 58% of all private job gains. Details are under Key findings below.
 
-**Implications.** For an employer choosing a location, the southeast suburbs (Chester, Montgomery) offer the strongest labor markets but the highest total compensation cost, about $19 per hour in benefits on top of wages. For benefits strategy, tourism-heavy counties (Pike, Monroe, Sullivan) are where workers have the least coverage and where a richer package stands out most to job seekers. For policymakers, the counties that have not recovered are mostly in the energy and manufacturing belt of western Pennsylvania, where jobs and real pay are both shrinking.
+**Implications.** For an employer choosing a location, the southeast suburbs (Chester, Montgomery) offer the strongest labor markets but the highest total compensation cost, about $19 per hour in benefits on top of wages. For benefits strategy, tourism-heavy counties (Pike, Monroe, Sullivan) have the leanest estimated benefits, so an employer offering a standard package there would be competing above the local norm. For policymakers, 32 of the 44 counties still below 2019 are manufacturing or energy counties, concentrated in western and northern Pennsylvania.
 
 ## Key findings
 
@@ -28,7 +30,7 @@ This project started with my internship at Segal, where I researched faculty ben
 - **Real pay barely moved.** Average pay rose 24.7% in dollars from 2019 to 2024, but prices rose 22.7%, leaving a 1.7% real gain. Real pay fell in 33 of 67 counties, including Sullivan (−10.3%) and Beaver (−10.0%).
 - **Health care carried the job market.** Health care and social assistance added about 60,000 private jobs, and transportation and warehousing added 32,000. Administrative services (−32,000), finance and insurance (−32,000) and retail (−23,000) shrank.
 - **The richest counties have not fully recovered.** The three knowledge and finance hubs (Allegheny, Chester, Montgomery) pay the most ($83,600 on average) but have 2.3% fewer jobs than in 2019.
-- **Benefits are set by industry mix.** Utilities workers receive $31.83 an hour in benefits, 7.8 times the $4.08 in leisure and hospitality, with information ($29.82) close behind. At the county level, estimated benefits range from $19.17 an hour in Chester to $12.19 in Pike, a $7 gap.
+- **Benefits differ most by industry.** Utilities workers receive $31.83 an hour in benefits, 7.8 times the $4.08 in leisure and hospitality, with information ($29.82) close behind. At the county level, estimated benefits range from $19.17 an hour in Chester to $12.19 in Pike, a $7 gap.
 - **Government jobs carry 83% richer benefits.** State and local government spends $25.78 an hour on benefits versus $14.07 in private industry. Pensions ($8.85 vs $1.57) and insurance ($7.79 vs $3.69, almost all of it health) account for nearly all of the gap.
 - **Top and bottom of the index.** Chester (115.5), Montour (112.2), Montgomery (111.9), Cumberland (103.3) and Allegheny (103.1) lead. Sullivan, Forest, Pike, Fayette and Huntingdon trail.
 
@@ -56,7 +58,7 @@ This project started with my internship at Segal, where I researched faculty ben
 
 ![Benefits by industry](output/4_benefits_by_industry.png)
 
-**Pay and benefits move together**
+**Pay and benefits move together** (both reflect industry mix: high-paying industries also carry the costliest benefits)
 
 ![Pay vs benefits](output/5_pay_vs_benefits.png)
 
@@ -102,10 +104,10 @@ This project started with my internship at Segal, where I researched faculty ben
 
 ## Dashboard
 
-The metrics are built to answer the questions benefits consultants, site-selection teams and regional economists look at in their own dashboards: total compensation cost, labor market tightness, growth trend, industry specialization, and a single comparable score benchmarked to the state.
+Both dashboards cover total compensation cost, labor market tightness, job growth, industry specialization, and the index benchmarked to the state.
 
 - **Web version** (no login): [markdc21.github.io/pa-county-labor-benefits](https://markdc21.github.io/pa-county-labor-benefits/). It has a county map with ten switchable metrics (including the shift-share and pay-premium results), hover details for every county, and a sortable scorecard.
-- **Tableau version:** [live on Tableau Public](https://public.tableau.com/views/PennsylvaniaCountyLaborAtlas/PACountyLaborAtlas). The source is [tableau/PA_Atlas.twbx](tableau/PA_Atlas.twbx), a packaged workbook (map, ranking and pay-vs-benefits on one dashboard) that opens in the free Tableau Public app. The folder also has three Tableau-ready CSVs and a step-by-step guide to the four-view dashboard (map, scorecard, trend and industry drill-down).
+- **Tableau version:** [live on Tableau Public](https://public.tableau.com/views/PennsylvaniaCountyLaborAtlas/PACountyLaborAtlas). The source is [tableau/PA_Atlas.twbx](tableau/PA_Atlas.twbx), a packaged workbook (map, ranking and pay-vs-benefits on one dashboard) that opens in the free Tableau Public app. The folder also has three Tableau-ready CSVs and design notes for an extended four-view layout.
 
 ## Method
 
@@ -130,6 +132,12 @@ The metrics are built to answer the questions benefits consultants, site-selecti
 - The benefits estimate captures differences in industry mix only. Two hospitals in different counties are assumed to pay the same benefits, so true local variation is likely wider than shown.
 - ECEC figures are for June 2026, while employment weights are 2024 annual averages, the latest full year in QCEW.
 
+## What I would do next
+
+- Replace the industry-mix benefits estimate with employer-level data (for example Form 5500 filings for health and retirement plans) to capture differences within an industry.
+- Add 2025 QCEW data when the BLS publishes the annual averages, to see whether the lagging counties are closing the gap.
+- Test whether the competitive effect from the shift-share persists: do counties that outperformed in 2019 to 2024 keep outperforming?
+
 ## Repository structure
 
 ```
@@ -145,7 +153,7 @@ src/make_tableau_workbook.py  generates the packaged Tableau workbook (tableau/P
 sql/               SQL queries (CTEs, window functions)
 tests/             pytest data-quality and method tests
 .github/workflows/ CI: rebuild everything and run the tests on every push
-tableau/           packaged Tableau workbook, Tableau-ready data and build guide
+tableau/           packaged Tableau workbook, Tableau-ready data and design notes
 output/            charts and findings.json
 ```
 
@@ -158,7 +166,5 @@ pip install -r requirements.txt pytest
 ```
 
 ---
-
-This project expands my earlier analysis of BLS employer benefit costs by industry (March to April 2026), which I started after my benefits consulting internship at Segal. That analysis found an 83% public-private benefits premium and large gaps between industries. This version adds county-level geography, labor market trends and a composite index.
 
 Tools: Python (pandas, statsmodels, Matplotlib, Plotly), SQL (DuckDB), Tableau, pytest, GitHub Actions, BLS public APIs.
